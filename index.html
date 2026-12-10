@@ -1257,7 +1257,8 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
   /* ===== Tu invitación: cada enlace trae la suya desde la hoja de Google =====
      ?c=código  → enlace personal (una pareja, una persona o una familia)
      ?g=código  → enlace de grupo (cada uno busca su nombre)
-     API es la dirección de la «aplicación web» de Apps Script de la hoja. */
+     API es la dirección de la «aplicación web» de Apps Script de la hoja.
+     (Al hablar con la hoja se usan «codigo» y «grupo»: Apps Script reserva el parámetro «c».) */
   var API = 'https://script.google.com/macros/s/AKfycbyxA25JcfkJXW6I5-jrGoNxwV1QgDdH0Nnv82v_goGzmVdNXn2X_ZJgFqRCKXzLqIY/exec';
   var qs = new URLSearchParams(location.search);
   function limpio(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9-]/g, ''); }
@@ -1279,7 +1280,7 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
   function loadInvite() {
     if (DATA) return Promise.resolve(DATA);
     if (!LOADING) {
-      LOADING = apiGet(CODE ? { accion: 'invitacion', c: CODE } : { accion: 'grupo', g: GCODE })
+      LOADING = apiGet(CODE ? { accion: 'invitacion', codigo: CODE } : { accion: 'grupo', grupo: GCODE })
         .then(function (j) { DATA = j; LOADING = null; paintInvite(); return j; },
               function (e) { LOADING = null; throw e; });
     }
@@ -1323,7 +1324,7 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
     if (!v) { songInput.focus(); return; }
     var li = addSongChip(v);
     songInput.value = '';
-    apiPost({ accion: 'cancion', c: INV ? INV.codigo : CODE, g: GCODE, cancion: v }).then(function () {
+    apiPost({ accion: 'cancion', codigo: INV ? INV.codigo : CODE, grupo: GCODE, cancion: v }).then(function () {
       toast('¡Apuntada! La añadimos a la lista de la noche.');
     }, function () {
       li.remove();
@@ -1587,8 +1588,8 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
     var si = asiste === 'si';
     return {
       accion: 'responder',
-      c: INV.codigo,
-      g: GCODE,
+      codigo: INV.codigo,
+      grupo: GCODE,
       asiste: si ? 'si' : 'no',
       asistentes: si ? checkedPeople() : [],
       acompanante: si && INV.acompanante && plusAnswer === 'si' ? plusName.value.trim() : '',

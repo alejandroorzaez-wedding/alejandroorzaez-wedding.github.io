@@ -31,12 +31,13 @@ var ALFABETO = 'abcdefghjkmnpqrstuvwxyz23456789';
 /* Web: lectura (GET) y escritura (POST)                               */
 /* ------------------------------------------------------------------ */
 
+// Ojo: Apps Script reserva los parámetros «c» y «sid», por eso aquí se usan «codigo» y «grupo».
 function doGet(e) {
   var p = (e && e.parameter) || {};
   var out;
   try {
-    if (p.accion === 'invitacion') out = invitacion_(limpiar_(p.c));
-    else if (p.accion === 'grupo') out = grupo_(limpiar_(p.g));
+    if (p.accion === 'invitacion') out = invitacion_(limpiar_(p.codigo));
+    else if (p.accion === 'grupo') out = grupo_(limpiar_(p.grupo));
     else out = { ok: true, mensaje: 'La hoja de la boda está funcionando.' };
   } catch (err) {
     out = { ok: false, error: String(err && err.message || err) };
@@ -106,7 +107,7 @@ function publica_(inv, resp) {
 }
 
 function responder_(b) {
-  var code = limpiar_(b.c);
+  var code = limpiar_(b.codigo);
   var inv = leerInvitados_().filter(function (i) { return i.codigo === code; })[0];
   if (!inv) return { ok: false, error: 'no-encontrada' };
 
@@ -185,7 +186,7 @@ function responder_(b) {
 function cancion_(b) {
   var cancion = texto_(b.cancion, 120);
   if (!cancion) return { ok: false, error: 'vacia' };
-  var code = limpiar_(b.c), g = limpiar_(b.g);
+  var code = limpiar_(b.codigo), g = limpiar_(b.grupo);
   var quien = '';
   if (code) {
     var inv = leerInvitados_().filter(function (i) { return i.codigo === code; })[0];
