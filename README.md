@@ -18,6 +18,7 @@ Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 | --- | --- |
 | `index.html` | La web: textos, secciones y diseño |
 | `img/` | Logo, monograma e iconos; `plan.svg` son los seis dibujos del plan, sacados de la invitación |
+| `fuentes/` | Letra manuscrita de la web y su licencia |
 | `cancion.mp3` | Música de fondo |
 | `savethedate.mp4`, `savethedate.webm`, `poster.jpg` | Vídeo del save the date |
 | `compartir.jpg` | Imagen que sale al mandar el enlace por WhatsApp |
