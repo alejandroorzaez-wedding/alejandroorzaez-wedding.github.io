@@ -108,7 +108,7 @@ dialog.menu[open] .menu-list li{animation:menuIn .5s cubic-bezier(.2,.8,.2,1) bo
 @keyframes ring{0%{transform:scale(1);opacity:.9}70%,100%{transform:scale(1.55);opacity:0}}
 
 /* Portada */
-.hero{position:relative;overflow:hidden;padding-top:calc(var(--head-h) + clamp(24px,min(7vw,5vh),88px));padding-bottom:clamp(56px,8vw,96px)}
+.hero{position:relative;overflow:hidden;padding-top:calc(var(--head-h) + clamp(24px,min(7vw,5vh),88px));padding-bottom:clamp(64px,6vw,80px)}
 .petal-sky{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 .hero-in{z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:clamp(18px,2.6vw,30px)}
 .names{margin:0;font-family:var(--serif);font-weight:400;font-size:clamp(80px,min(14.5vw,19vh),208px);line-height:.88;letter-spacing:-.025em;display:flex;flex-wrap:wrap;column-gap:.2em;justify-content:center;max-width:11ch;color:var(--ink)}
@@ -131,9 +131,9 @@ dialog.menu[open] .menu-list li{animation:menuIn .5s cubic-bezier(.2,.8,.2,1) bo
 
 /* Save the date */
 .std{padding-block:clamp(36px,6vw,72px);overflow-x:clip}
-html.js-scroll .std{height:210vh;height:210svh;padding:0;overflow:visible}
+/* Sube el alto de la cabecera para que el vídeo quede justo debajo de los botones de la portada */
+html.js-scroll .std{height:210vh;height:210svh;margin-top:calc(-1 * var(--head-h));padding:0;overflow:visible}
 html.js-scroll .std-sticky{position:sticky;top:0;height:100vh;height:100svh;display:flex;flex-direction:column;padding-top:calc(var(--head-h) + 16px);overflow:hidden}
-.std-head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:10px 32px;margin-bottom:clamp(18px,2.6vw,28px)}
 /* El vídeo es vertical (9:16) y va siempre sin sonido */
 .std-stage{position:relative;display:flex;justify-content:center}
 .std-frame{position:relative;width:min(100%,480px);width:min(100%,calc(88svh * 9 / 16));aspect-ratio:9/16;background:var(--film);overflow:hidden;transform-origin:50% 0}
@@ -143,12 +143,11 @@ html.js-scroll .std-stage{flex:1 1 auto;min-height:0;container-type:size}
 html.js-scroll .std-frame{height:100%;width:min(100%,100cqh * .72);aspect-ratio:auto}
 /* Si no llega de borde a borde, se separa del borde inferior para que se vean sus esquinas redondeadas */
 @container (min-aspect-ratio:18/25){html.js-scroll .std-frame{height:calc(100% - clamp(14px,2.4vh,24px));width:calc((100cqh - clamp(14px,2.4vh,24px)) * .72)}}
-/* Pantallas apaisadas (escritorio, tablet o móvil tumbado): texto a la izquierda y vídeo a la derecha */
+/* Pantallas apaisadas (escritorio, tablet o móvil tumbado): el vídeo, entero y centrado */
 @media (min-aspect-ratio:1/1){
-  html.js-scroll .std-sticky{flex-direction:row;align-items:stretch;gap:clamp(24px,5vw,88px);padding:calc(var(--head-h) + 16px) max(var(--gutter),calc((100% - var(--max)) / 2)) clamp(16px,3vh,32px)}
-  html.js-scroll .std-head{flex:1 1 0;align-self:center;width:auto;margin:0;padding:0}
+  html.js-scroll .std-sticky{flex-direction:row;align-items:stretch;justify-content:center;padding:calc(var(--head-h) + 16px) max(var(--gutter),calc((100% - var(--max)) / 2)) clamp(16px,3vh,32px)}
   html.js-scroll .std-stage{flex:0 0 auto;height:100%;aspect-ratio:9/16;container-type:normal}
-  html.js-scroll .std-frame{width:100%;height:100%;transform-origin:50% 50%}
+  html.js-scroll .std-frame{width:100%;height:100%}
 }
 /* Aviso para seguir bajando: texto sobre el propio vídeo y una línea que "gotea" hacia abajo, sin forma de botón */
 .std-frame::after{content:"";position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(to top,rgba(30,18,22,.58),rgba(30,18,22,0));pointer-events:none}
@@ -302,6 +301,9 @@ html:not(.js-scroll) .night{--bg:#55303D;--ink:#FFF1E6;--muted:#E2D0CC;--accent:
 .dance .hl{font-style:italic;color:var(--accent)}
 .finale.dancing .dance .ch{animation:bob .8s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -90ms)}
 @keyframes bob{from{transform:translateY(.02em) rotate(calc(var(--rot) * -1))}to{transform:translateY(-.09em) rotate(var(--rot))}}
+.finale .count{display:grid;grid-template-columns:repeat(4,1fr);gap:0 12px;max-width:640px;margin-top:clamp(56px,7vw,96px)}
+.finale .count div{align-items:flex-start}
+.finale .count b{text-align:left}
 .foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 32px;margin-top:clamp(64px,9vw,112px);padding-top:20px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
 .foot a{min-height:44px;display:inline-flex;align-items:center}
 
@@ -434,7 +436,7 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
     <canvas class="petal-sky" aria-hidden="true"></canvas>
     <div class="wrap hero-in">
       <p class="hello" id="hello" hidden></p>
-      <p class="kicker">Nos casamos</p>
+      <p class="kicker">¡Nos casamos!</p>
       <h1 class="names" aria-label="Elena y Alejandro" translate="no">
         <span class="word" data-split aria-hidden="true">Elena</span>
         <span class="word" aria-hidden="true"><span class="amp">&amp;</span></span>
@@ -445,12 +447,6 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
             <strong>Sábado, 19 de junio de 2027</strong>
             <span><span translate="no">Casa de Burgos</span> · Madrid</span>
           </div>
-        <div class="count" role="timer" aria-label="Cuenta atrás hasta el 19 de junio de 2027">
-          <div><b id="cd-d">—</b><span>días</span></div>
-          <div><b id="cd-h">—</b><span>horas</span></div>
-          <div><b id="cd-m">—</b><span>min</span></div>
-          <div><b id="cd-s">—</b><span>seg</span></div>
-        </div>
         <div class="ctas">
           <button class="btn btn-primary" type="button" data-rsvp>Confirmar asistencia</button>
           <button class="btn btn-ghost" type="button" data-cal>
@@ -462,14 +458,8 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
     </div>
   </section>
 
-  <section class="std" id="video" aria-labelledby="std-t">
+  <section class="std" id="video" aria-label="Save the date">
    <div class="std-sticky">
-    <div class="wrap std-head">
-      <div class="stack">
-        <p class="kicker">Save the date</p>
-        <h2 class="h2" id="std-t">Guárdate el 19 de junio</h2>
-      </div>
-    </div>
     <div class="std-stage">
      <div class="std-frame" id="stdFrame">
       <video class="std-video" id="stdVideo" muted playsinline loop preload="none" poster="poster.jpg" disablepictureinpicture aria-label="Nuestro vídeo del save the date">
@@ -695,6 +685,12 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
         <span class="word" data-split aria-hidden="true">pille</span>
         <span class="word hl" data-split aria-hidden="true">bailando</span>
       </p>
+      <div class="count" role="timer" aria-label="Cuenta atrás hasta el 19 de junio de 2027">
+        <div><b id="cd-d">—</b><span>días</span></div>
+        <div><b id="cd-h">—</b><span>horas</span></div>
+        <div><b id="cd-m">—</b><span>min</span></div>
+        <div><b id="cd-s">—</b><span>seg</span></div>
+      </div>
       <div class="foot">
         <span>19 · 06 · 2027 · [#VuestroHashtag]</span>
         <a href="#privacidad">Privacidad</a>
