@@ -21,6 +21,7 @@ Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 | `fuentes/` | Letra manuscrita de la web y su licencia |
 | `cancion.mp3` | Música de fondo |
 | `savethedate.mp4`, `savethedate.webm`, `poster.jpg` | Vídeo del save the date |
+| `img/casa-de-burgos.mp4`, `img/casa-de-burgos.webp` | La acuarela de la invitación pintándose (10 s, sin sonido) y la imagen terminada, en «El lugar» |
 | `compartir.jpg` | Imagen que sale al mandar el enlace por WhatsApp |
 | `boda.ics` | El evento para añadir al calendario |
 | `apps-script/Codigo.gs` | Copia del script de la hoja de Google (el que funciona es el de la hoja) |

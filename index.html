@@ -186,7 +186,11 @@ html.js-scroll .std-frame{height:100%;width:min(100%,100cqh * .72);aspect-ratio:
 .lugar-side{display:flex;flex-direction:column;gap:40px}
 .maps{display:flex;flex-wrap:wrap;gap:10px}
 .lugar-note{margin:4px 0 0;max-width:36em;color:var(--muted);font-size:16px}
-.place-photo{aspect-ratio:4/3;max-width:100%;border-radius:18px;background:var(--soft);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:15px;padding:16px;text-align:center}
+/* La acuarela de la invitación: el vídeo se pinta debajo y la imagen terminada va encima */
+.acuarela{position:relative;isolation:isolate;display:block;width:100%;aspect-ratio:1280/914;padding:0;border:0;border-radius:18px;overflow:hidden;background:#F9F5ED;cursor:pointer}
+.acuarela video,.acuarela img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.acuarela img{transition:opacity .6s ease}
+.acuarela.pinta img{opacity:0}
 .block{display:flex;flex-direction:column;gap:12px;padding-top:22px;border-top:1px solid var(--line)}
 .block h3{margin:0;font-weight:400;font-size:30px;line-height:1.1}
 .block p{margin:0;color:var(--muted);font-size:16px}
@@ -475,7 +479,12 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
       </div>
       <div class="lugar-grid">
         <div class="lugar-main reveal">
-          <div class="place-photo" role="img" aria-label="Espacio para una foto de Casa de Burgos">[Foto de Casa de Burgos]</div>
+          <button class="acuarela" id="acuarela" type="button" aria-label="Acuarela de la entrada de Casa de Burgos. Tócala para ver cómo se pinta">
+            <video muted playsinline preload="none" disablepictureinpicture disableremoteplayback tabindex="-1" aria-hidden="true">
+              <source src="img/casa-de-burgos.mp4" type="video/mp4">
+            </video>
+            <img src="img/casa-de-burgos.webp" width="1280" height="914" alt="" loading="lazy" decoding="async">
+          </button>
           <div class="maps">
             <a class="btn btn-ghost btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Casa%20de%20Burgos%2C%20Calle%20Principal%20de%20Provincias%203%2C%2028011%20Madrid" target="_blank" rel="noopener">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.3"/></svg>
@@ -1023,6 +1032,51 @@ dialog.rsvp::backdrop{background:rgba(43,26,32,.58);-webkit-backdrop-filter:blur
         });
       }, { threshold: 0.2 }).observe(sv);
     }
+  }
+
+  /* Acuarela de Casa de Burgos: se descarga al acercarse, se pinta una vez al llegar y se queda terminada.
+     Si el vídeo no puede verse (menos movimiento, ahorro de datos o batería, mala conexión), sale la imagen terminada.
+     Al tocarla: si está terminada, se vuelve a pintar; si se está pintando, se termina. */
+  var ac = document.getElementById('acuarela');
+  var av = ac.querySelector('video');
+  var acLista = false, acVista = false, acReloj = 0;
+  function acTermina() {
+    clearTimeout(acReloj); acLista = true;
+    av.pause(); ac.classList.remove('pinta');
+  }
+  function acEspera() { clearTimeout(acReloj); acReloj = setTimeout(acTermina, 6000); }
+  function acPinta() {
+    acLista = false; acEspera();
+    var p = av.play();
+    if (p && p.catch) p.catch(function (e) { if (e.name !== 'AbortError') acTermina(); });
+  }
+  function acPausa() { clearTimeout(acReloj); av.pause(); }
+  av.muted = true; av.defaultMuted = true;
+  av.addEventListener('playing', function () { clearTimeout(acReloj); ac.classList.add('pinta'); });
+  av.addEventListener('waiting', function () { if (!acLista) acEspera(); });
+  av.addEventListener('ended', acTermina);
+  av.addEventListener('error', acTermina, true);
+  ac.addEventListener('click', function () {
+    if (av.paused) { av.currentTime = 0; acPinta(); } else acTermina();
+  });
+  if (!reduce && !(navigator.connection && navigator.connection.saveData) && 'IntersectionObserver' in window) {
+    ac.classList.add('pinta');
+    var acCerca = new IntersectionObserver(function (es) {
+      if (!es[es.length - 1].isIntersecting) return;
+      acCerca.disconnect();
+      if (av.paused) { av.preload = 'auto'; av.load(); }   // si ya ha arrancado, load() lo cortaría
+    }, { rootMargin: '120% 0px' });
+    acCerca.observe(ac);
+    new IntersectionObserver(function (es) {
+      var e = es[es.length - 1];
+      acVista = e.isIntersecting && e.intersectionRatio >= 0.45;
+      if (acLista) return;
+      if (acVista) acPinta(); else acPausa();
+    }, { threshold: [0, 0.5] }).observe(ac);
+    document.addEventListener('visibilitychange', function () {
+      if (acLista) return;
+      if (document.hidden) acPausa(); else if (acVista) acPinta();
+    });
   }
 
   /* Carrusel de fotos: se pasa en horizontal (dedo, trackpad o flechas) y el scroll vertical lo salta sin quedarse atrapado */
