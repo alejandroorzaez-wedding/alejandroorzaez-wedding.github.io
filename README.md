@@ -4,6 +4,12 @@
 
 Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 
+## Dos versiones
+
+- **Actual:** la dirección principal, `/`. Es la que abren los enlaces de los invitados.
+- **Nueva:** `/nueva/`, el rediseño de diciembre de 2026. Está completa en su carpeta y usa la misma hoja y los mismos códigos:
+  `https://alejandroorzaez-wedding.github.io/nueva/?c=CODIGO`
+
 ## Cómo funciona
 
 - Cada invitación tiene su propio enlace: `https://alejandroorzaez-wedding.github.io/?c=CODIGO`
@@ -24,4 +30,5 @@ Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 | `img/casa-de-burgos.mp4`, `img/casa-de-burgos.webp` | La acuarela de la invitación pintándose (10 s, sin sonido) y la imagen terminada, en «El lugar» |
 | `compartir.jpg` | Imagen que sale al mandar el enlace por WhatsApp |
 | `boda.ics` | El evento para añadir al calendario |
+| `nueva/` | La web nueva entera: `index.html` (textos), `estilo.css`, `web.js`, `porton.js` (la acuarela de la portada), `confirmar.js` e `img/` |
 | `apps-script/Codigo.gs` | Copia del script de la hoja de Google (el que funciona es el de la hoja) |

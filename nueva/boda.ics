@@ -1,0 +1,21 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Elena y Alejandro//Boda 2027//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:boda-elena-alejandro-20270619@elenayalejandro
+DTSTAMP:20261210T000000Z
+DTSTART:20270619T163000Z
+DTEND:20270620T020000Z
+SUMMARY:Boda de Elena y Alejandro
+LOCATION:Casa de Burgos\, Calle Principal de Provincias\, 3\, 28011 Madrid
+DESCRIPTION:Que la vida siempre nos pille bailando.\nToda la información: https://alejandroorzaez-wedding.github.io/
+URL:https://alejandroorzaez-wedding.github.io/
+BEGIN:VALARM
+TRIGGER:-P1D
+ACTION:DISPLAY
+DESCRIPTION:Mañana es la boda de Elena y Alejandro
+END:VALARM
+END:VEVENT
+END:VCALENDAR
