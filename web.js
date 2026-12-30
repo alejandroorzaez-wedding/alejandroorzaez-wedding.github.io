@@ -329,21 +329,22 @@
     clearTimeout(reloj); reloj = setTimeout(function () { recado.hidden = true; }, 3400);
   }
 
-  /* ===== «Sonando ahora»: la tarjeta cambia mientras escribes ===== */
+  /* ===== «Sonando ahora»: la tarjeta cambia al pulsar «Añadir» ===== */
   var tema = $('tema'), titulo = $('titulo'), artista = $('artista'), disco = $('disco'), listaC = $('lista');
   function parte(t) {
     var m = t.split(/\s+[-–—]\s+|\s*[–—]\s*/); if (m.length > 1) return { artista: m[0].trim(), titulo: m.slice(1).join(' - ').trim() };
     return { artista: '', titulo: t.trim() };
   }
   function caratula(t) { var s = 0; for (var i = 0; i < t.length; i++) s = (s * 31 + t.charCodeAt(i)) >>> 0; return 1 + s % 4; }
+  function tarjeta(q) {                                 // sin nada: lo que hay puesto ahora
+    if (!q) return { titulo: titulo.textContent, artista: artista.textContent, disco: disco.getAttribute('src') };
+    titulo.textContent = q.titulo; artista.textContent = q.artista;
+    if (disco.getAttribute('src') !== q.disco) disco.setAttribute('src', q.disco);
+  }
   function muestraTema(t) {
     var q = parte(t);
-    titulo.textContent = q.titulo || (t.trim() ? '…' : 'Tu canción');
-    artista.textContent = q.artista || (t.trim() ? 'En la lista de la noche' : 'va aquí');
-    var n = t.trim() ? caratula(q.titulo + q.artista) : 3, src = 'img/disco-' + n + '.webp';
-    if (disco.getAttribute('src') !== src) disco.setAttribute('src', src);
+    tarjeta({ titulo: q.titulo || t, artista: q.artista || 'En la lista de la noche', disco: 'img/disco-' + caratula(q.titulo + q.artista) + '.webp' });
   }
-  tema.addEventListener('input', function () { muestraTema(tema.value); });
   function ponEnLista(t) {
     var q = parte(t), li = d.createElement('li'), im = d.createElement('img'), s = d.createElement('span');
     im.src = 'img/disco-' + caratula(q.titulo + q.artista) + '.webp'; im.alt = ''; im.width = im.height = 52;
@@ -353,9 +354,9 @@
   $('pedir').addEventListener('submit', function (e) {
     e.preventDefault();
     var t = tema.value.trim(); if (!t) { tema.focus(); return; }
-    var li = ponEnLista(t); tema.value = '';
+    var antes = tarjeta(), li = ponEnLista(t); muestraTema(t); tema.value = '';
     Boda.mandaCancion(t).then(function () { avisa('¡Apuntada! Sonará esa noche.'); }, function () {
-      li.remove(); if (!tema.value) { tema.value = t; muestraTema(t); }
+      li.remove(); tarjeta(antes); if (!tema.value) tema.value = t;
       avisa('No se ha podido guardar. Revisa tu conexión y vuelve a intentarlo.');
     });
   });

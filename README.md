@@ -4,11 +4,11 @@
 
 Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 
-## Dos versiones
+## Versiones
 
-- **Actual:** la dirección principal, `/`. Es la que abren los enlaces de los invitados.
-- **Nueva:** `/nueva/`, el rediseño de diciembre de 2026. Está completa en su carpeta y usa la misma hoja y los mismos códigos:
-  `https://alejandroorzaez-wedding.github.io/nueva/?c=CODIGO`
+- **La buena:** la dirección principal, `/`. Es el diseño de acuarela, y es la que abren los enlaces de los invitados.
+- **La anterior:** `/anterior/`, guardada por si acaso. No hace falta mantenerla.
+- `/nueva/` solo redirige a la principal, conservando el código del enlace.
 
 ## Cómo funciona
 
@@ -22,13 +22,16 @@ Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 
 | Archivo | Qué es |
 | --- | --- |
-| `index.html` | La web: textos, secciones y diseño |
-| `img/` | Logo, monograma e iconos; `plan.svg` son los seis dibujos del plan, sacados de la invitación |
+| `index.html` | Los textos y las secciones de la web |
+| `estilo.css` | El diseño |
+| `web.js` | Portada, huellas, canción, calendario y música |
+| `porton.js` | La acuarela de la portada, que se pinta y se abre |
+| `confirmar.js` | La confirmación de asistencia, conectada a la hoja |
+| `img/` | Acuarelas, huellas, soles, fotos y discos |
 | `fuentes/` | Letra manuscrita de la web y su licencia |
 | `cancion.mp3` | Música de fondo |
-| `savethedate.mp4`, `savethedate.webm`, `poster.jpg` | Vídeo del save the date |
-| `img/casa-de-burgos.mp4`, `img/casa-de-burgos.webp` | La acuarela de la invitación pintándose (10 s, sin sonido) y la imagen terminada, en «El lugar» |
+| `savethedate.mp4`, `img/poster.jpg` | Vídeo del save the date (solo el espejo, en bucle) |
 | `compartir.jpg` | Imagen que sale al mandar el enlace por WhatsApp |
 | `boda.ics` | El evento para añadir al calendario |
-| `nueva/` | La web nueva entera: `index.html` (textos), `estilo.css`, `web.js`, `porton.js` (la acuarela de la portada), `confirmar.js` e `img/` |
+| `anterior/` | La web anterior, entera |
 | `apps-script/Codigo.gs` | Copia del script de la hoja de Google (el que funciona es el de la hoja) |

@@ -252,7 +252,7 @@
     if (hot) {
       if (hot.snapshot) hot.snapshot(function () { return INV && !enviada ? { v: 1, abierta: carta.open, paso: flujo[ix], viene: viene, plus: plus, r: viene ? junta() : null, tema: $('tema').value } : { v: 1, tema: $('tema').value }; });
       var vuelve = function (s) {
-        if (!s || !s.v) return; if (s.tema) { $('tema').value = s.tema; $('tema').dispatchEvent(new Event('input')); }
+        if (!s || !s.v) return; if (s.tema) $('tema').value = s.tema;
         if (s.r) carga().then(function () { rellena(s.r); if (s.abierta) { raiz.classList.add('sin-scroll'); carta.showModal(); ix = Math.max(0, flujo.indexOf(s.paso)); ensena(0); } });
       };
       if (hot.ready) hot.ready(vuelve); else vuelve(hot.data);
