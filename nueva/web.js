@@ -35,7 +35,8 @@
     escena.classList.toggle('vertical', v);
     var top = v ? (Hv < 640 ? 66 : 74) : Math.max(10, Hv * 0.03);
     escena.style.setProperty('--rt', top + 'px');
-    var pieArco = Hv - cuando.offsetHeight - (v ? 14 : Hv < 480 ? 8 : 20), nw;
+    var pieArco = Hv - cuando.offsetHeight - (v ? (Hv < 600 ? 14 : Math.round(Hv * 0.052)) : Hv < 480 ? 10 : 34), nw;
+    var sMin = v ? Math.max(W / 1000, pieArco / 1290) : W / 2700;      // la lámina tiene que llegar a los bordes de la pantalla
     if (v) nw = Math.min(W - 44, 560);
     else {                                             // en horizontal, los nombres caben justo entre las dos torres
       var sobreNombres = rotulo.offsetHeight - nombres.offsetHeight;
@@ -43,13 +44,13 @@
     }
     escena.style.setProperty('--nw', nw + 'px');
     if (v) {
-      var sobra = top + rotulo.offsetHeight - Hv * 0.375;
-      if (sobra > 0) { nw = Math.max(210, nw - sobra / 0.46); escena.style.setProperty('--nw', nw + 'px'); }
+      var sobra = top + rotulo.offsetHeight - (pieArco - 677 * sMin + 4);      // los nombres acaban donde empieza la corona
+      if (sobra > 0) { nw = Math.max(Hv < 600 ? 190 : 210, nw - sobra / 0.46); escena.style.setProperty('--nw', nw + 'px'); }
     }
     var bajoNombres = top + rotulo.offsetHeight;
     var s = (pieArco - bajoNombres + (v ? 2 : 6)) / 677;
     var r = REG[v ? 'm' : 'd'];
-    s = entre(s, v ? W / 1000 : W / 2700, v ? W * 0.95 / 452 : 9);
+    s = entre(s, sMin, v ? Math.max(sMin, W * 0.95 / 452) : 9);
     C0 = { x: 733, y: 873 - (pieArco - H / 2) / s, s: s };
     if (v) {
       var z = Math.max(W / 430, H / 472); while (!dentroDelArco(z) && z < 12) z *= 1.02;
@@ -93,6 +94,7 @@
     cartel.style.transform = t; cartel.style.opacity = a;
     cuando.style.opacity = 1 - entre((p - 0.02) / 0.12, 0, 1); cuando.style.transform = 'translateY(' + (p * H * 0.5).toFixed(1) + 'px)';
     cuando.style.visibility = p > 0.15 ? 'hidden' : ''; mono.style.opacity = a;
+    escena.classList.toggle('dentro', p > 0.7);         // ya se ve el vídeo: aviso de que la página sigue
   }
   function mide() { var L = entrada.offsetHeight - H; return L > 0 ? entre(-entrada.getBoundingClientRect().top / L, 0, 1) : 0; }
   function sigue() {                                  // la cámara persigue al dedo con suavidad
@@ -164,6 +166,7 @@
     })(t0);
   }
   $('abrir').addEventListener('click', function () { vePara((entrada.offsetHeight - H) * 0.93, 3000); });
+  $('sigue').addEventListener('click', function () { vePara($('historia').getBoundingClientRect().top + scrollY, 1300); });
   $('subir').addEventListener('click', function () { vePara(0, 900); });
 
   /* ===== Huellas: dos pares de pasos que se cruzan y ya no se separan ===== */
@@ -223,7 +226,7 @@
   function dibujaHuellas() {
     rastros = [];
     var esc = matchMedia('(min-width: 900px)').matches, plano = matchMedia('(min-width: 960px)').matches;
-    // --- estos años
+    // --- nuestra historia
     var c = $('huellas-anos'); c.textContent = '';
     var w = c.clientWidth, h = c.clientHeight, X, Y, pto, ella, el, tr, F, alto;
     if (!esc) {
@@ -235,7 +238,7 @@
       if (bx > 12) { ella = [[-26 - bx, cr - 254], [-26 - bx * 0.4, cr - 246], [2, cr - 214], [40, cr - 156], [82, cr - 92], [134, cr - 32], [195, cr]]; el = ella.map(function (q) { return [390 - q[0], q[1]]; }); }
       var C = [[195, cr]];
       for (var n = 1; n < ys.length; n++) { C.push([195, n === 1 ? (cr + ys[1]) / 2 - 8 : (ys[n - 1] + ys[n]) / 2]); C.push([n % 2 ? lado : 390 - lado, ys[n]]); }
-      C.splice(1, 1, [150, cr + (ys[1] - cr) * 0.46]); C.push([250, ys[6] + 78]); C.push([196, ys[6] + 128]);
+      C.splice(1, 1, [150, cr + (ys[1] - cr) * 0.46]); var ul = ys.length - 1, hacia = ul % 2 ? 1 : -1; C.push([195 - 55 * hacia, ys[ul] + 78]); C.push([195 - hacia, ys[ul] + 128]);
       tr = trenza(C.map(pto), 20 * X, 330 * X, Math.PI / 2);
     } else {
       X = w / 1440; Y = h / 890; pto = function (a) { return [a[0] * X, a[1] * Y]; }; alto = 62 * X;
@@ -363,16 +366,19 @@
     (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function () { avisa('Número copiado.'); }, function () { avisa('Mantén pulsado el número para copiarlo.'); });
   });
 
-  /* ===== Calendario y privacidad ===== */
-  var calD = $('calendario'), priv = $('privacidad');
-  $('cal-google').href = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Boda de Elena y Alejandro') +
+  /* ===== Calendario (directo, sin preguntar) y privacidad ===== */
+  var priv = $('privacidad'), CAL_ICS = 'boda.ics';     // iPhone, iPad, Mac y Windows; en Android, Google Calendar
+  var CAL_GOOGLE = 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent('Boda de Elena y Alejandro') +
     '&dates=20270619T163000Z/20270620T020000Z&location=' + encodeURIComponent('Casa de Burgos, Calle Principal de Provincias, 3, 28011 Madrid') +
-    '&details=' + encodeURIComponent('Que la vida siempre nos pille bailando.');
-  if (muestra) { var ar = $('cal-archivo'); ar.href = 'https://alejandroorzaez-wedding.github.io/boda.ics'; ar.target = '_blank'; ar.rel = 'noopener'; }
+    '&details=' + encodeURIComponent('Que la vida siempre nos pille bailando. Toda la información: ' + location.origin + location.pathname);
   d.addEventListener('click', function (e) {
-    if (e.target.closest('[data-calendario]')) calD.showModal();
+    if (e.target.closest('[data-calendario]')) {
+      if (/android/i.test(navigator.userAgent)) window.open(CAL_GOOGLE, '_blank', 'noopener');
+      else if (muestra) window.open('https://alejandroorzaez-wedding.github.io/boda.ics', '_blank', 'noopener');
+      else location.href = CAL_ICS;
+    }
     var c = e.target.closest('[data-cerrar-nota]'); if (c) c.closest('dialog').close();
-    if (e.target === calD || e.target === priv) e.target.close();
+    if (e.target === priv) priv.close();
   });
   $('ver-privacidad').addEventListener('click', function () { priv.showModal(); });
 
