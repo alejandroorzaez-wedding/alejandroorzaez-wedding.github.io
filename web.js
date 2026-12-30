@@ -241,23 +241,24 @@
       C.splice(1, 1, [150, cr + (ys[1] - cr) * 0.46]); var ul = ys.length - 1, hacia = ul % 2 ? 1 : -1; C.push([195 - 55 * hacia, ys[ul] + 78]); C.push([195 - hacia, ys[ul] + 128]);
       tr = trenza(C.map(pto), 20 * X, 330 * X, Math.PI / 2);
     } else {
-      X = w / 1440; Y = h / 890; pto = function (a) { return [a[0] * X, a[1] * Y]; }; alto = 62 * X;
+      X = Math.min(w / 1440, 1.04); Y = h / 890; var ox = (w - 1440 * X) / 2, fx = ox / X; pto = function (a) { return [a[0] * X + ox, a[1] * Y]; }; alto = 62 * X;      // en pantallas grandes, el dibujo se queda en la columna y las huellas entran y salen por los bordes
       ella = [[-30, 478], [62, 488], [156, 528], [250, 568], [340, 580]]; el = [[-30, 808], [84, 782], [186, 720], [272, 644], [340, 580]];
-      tr = trenza([[340, 580], [452, 512], [562, 428], [700, 392], [850, 404], [1010, 390], [1170, 402], [1330, 384], [1480, 372]].map(pto), 23 * X, 460 * X, Math.PI / 2);
+      tr = trenza([[340, 580], [452, 512], [562, 428], [700, 392], [850, 404], [1010, 390], [1170, 402], [1330, 384], [1480, 372]].concat(fx > 10 ? [[1480 + fx, 384]] : []).map(pto), 23 * X, 460 * X, Math.PI / 2);
+      if (fx > 10) { ella.unshift([-30 - fx, 470]); el.unshift([-30 - fx, 822]); }
     }
     F = camina(curva(ella.map(pto)).concat(tr[0]), 0, alto).concat(camina(curva(el.map(pto)).concat(tr[1]), 1, alto, { desde: alto * 0.3 }));
     estampa(c, h, F, alto); rastro(c, F, esc ? 'u' : 'y');
     // --- así será el día
     c = $('huellas-plan'); c.textContent = ''; w = c.clientWidth; h = c.clientHeight;
     if (!plano) {
-      var u = parseFloat(getComputedStyle($('horas')).width) / 100, m = w / 2, li = $('horas').children, yy = function (k) { return li[k].offsetTop + li[k].offsetHeight * 0.52; };
-      alto = 12 * u; var izq = m - 33 * u, der = m + 33 * u;
-      tr = trenza([[m + 49 * u, -10], [m + 42 * u, yy(0) - 44 * u], [der + 1 * u, yy(0)], [m, (yy(0) + yy(1)) / 2], [izq, yy(1)], [m, (yy(1) + yy(2)) / 2], [der, yy(2)], [m, (yy(2) + yy(3)) / 2], [izq, yy(3)], [m - 22 * u, h * 0.575], [m - 6 * u, h * 0.622], [m + 10 * u, h * 0.672], [m + 24 * u, h * 0.715], [der, yy(4)], [m, (yy(4) + yy(5)) / 2 + 2 * u], [izq, yy(5) - 8 * u], [izq + 2 * u, yy(5) + 14 * u]], 5.6 * u, 78 * u, 0);
+      var u = Math.min(w / 100, 4.7), m = w / 2, ab = (m - 50 * u) * 0.6, li = $('horas').children, yy = function (k) { return li[k].offsetTop + li[k].offsetHeight * 0.52; };
+      alto = 12 * u; var izq = m - 33 * u - ab, der = m + 33 * u + ab;
+      tr = trenza([[m + 49 * u + ab, -10], [m + 42 * u + ab, yy(0) - 44 * u], [der + 1 * u, yy(0)], [m + 1 * u, (yy(0) + yy(1)) / 2 + 4 * u], [izq, yy(1)], [m, (yy(1) + yy(2)) / 2], [der, yy(2)], [m, (yy(2) + yy(3)) / 2], [izq, yy(3)], [m - 22 * u, h * 0.575], [m - 6 * u, h * 0.622], [m + 10 * u, h * 0.672], [m + 24 * u, h * 0.715], [der, yy(4)], [m - 3 * u, (yy(4) + yy(5)) / 2 + 3 * u], [izq, yy(5) - 8 * u], [izq + 2 * u, yy(5) + 14 * u]], 5.6 * u, 78 * u, 0);
       F = camina(tr[0], 0, alto).concat(camina(tr[1], 1, alto, { desde: alto * 0.3 }));
       estampa(c, h, F, alto, function (q) { return q.y / h > 0.652; }); rastro(c, F, 'y');
     } else {
-      alto = 0.040 * w; var y = 0.573 * h;
-      tr = trenza([[-20, y + 6], [0.12 * w, y - 4], [0.28 * w, y + 5], [0.44 * w, y - 3], [0.6 * w, y + 5], [0.76 * w, y - 4], [0.9 * w, y + 3], [0.985 * w, y]], 0.0135 * w, 0.24 * w, 0);
+      var W = Math.min(w, 1497); alto = 0.040 * W; var y = 0.573 * h;
+      tr = trenza([[-20, y + 6], [0.12 * w, y - 4], [0.28 * w, y + 5], [0.44 * w, y - 3], [0.6 * w, y + 5], [0.76 * w, y - 4], [0.9 * w, y + 3], [0.985 * w, y]], 0.0135 * W, 0.24 * W, 0);
       F = camina(tr[0], 0, alto).concat(camina(tr[1], 1, alto, { desde: alto * 0.3 }));
       estampa(c, h, F, alto, function (q) { return q.x / w > 0.672; }); rastro(c, F, 'u'); rastros[rastros.length - 1].tramo = 0.62;
     }
