@@ -351,7 +351,7 @@ input:checked+i::after{opacity:1;transform:none}
   .regalo .hoja{display:grid;grid-template-columns:5fr 6fr;gap:22px clamp(40px,5vw,80px);align-items:center}
   .regalo h2{font-size:calc((100vw - 2*var(--m) - 34px)/13.9);white-space:nowrap;margin-bottom:6px}.detalle{margin-top:0}.cuenta{margin-top:0}
   .regalo h2{grid-column:1/-1}.viaje{grid-column:2;grid-row:2/4;margin:0}.detalle{align-self:end}.cuenta{align-self:start}
-  .preguntas .hoja{display:grid;grid-template-columns:4fr 8fr;gap:5vw}.preguntas dl{margin-top:10px}
+  .preguntas .hoja{display:grid;grid-template-columns:4fr 8fr;gap:5vw}.preguntas h2{line-height:1.12}.preguntas dl{margin-top:10px}
   .carta-in{padding-block:0 30px}
 }
 @media(min-width:960px){
