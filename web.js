@@ -360,11 +360,21 @@
     s.textContent = q.titulo || t; if (q.artista) { var a = d.createElement('small'); a.textContent = q.artista; s.appendChild(a); }
     li.appendChild(im); li.appendChild(s); listaC.insertBefore(li, listaC.firstChild); return li;
   }
+  // al añadir una canción, la tarjeta tiene que quedar a la vista entera (si ya lo está, la página no se mueve)
+  function ensenaTarjeta() {
+    setTimeout(function () {
+      var c = d.querySelector('.sonando'), r = c.getBoundingClientRect(), alto = innerHeight;
+      if (r.top >= 0 && r.bottom <= alto) return;
+      scrollBy({ top: r.height < alto - 24 ? r.top - (alto - r.height) / 2 : r.bottom - alto + 12, behavior: quieto ? 'auto' : 'smooth' });
+    }, matchMedia('(pointer: coarse)').matches ? 320 : 0);      // espera a que baje el teclado
+  }
   $('pedir').addEventListener('submit', function (e) {
     e.preventDefault();
     var a = quien.value.trim(), c = tema.value.trim(), t = a ? a + ' - ' + c : c;      // a la hoja llega «Artista - Canción», o solo la canción
     if (!c) { (a || d.activeElement === tema ? tema : quien).focus(); if (a) avisa('Falta la canción.'); return; }
-    var antes = tarjeta(), li = ponEnLista(t); muestraTema(t); quien.value = tema.value = ''; if (d.activeElement === tema) quien.focus();
+    var antes = tarjeta(), li = ponEnLista(t); muestraTema(t); quien.value = tema.value = ''; 
+    if (matchMedia('(pointer: coarse)').matches) d.activeElement.blur(); else if (d.activeElement === tema) quien.focus();      // en el móvil se cierra el teclado
+    ensenaTarjeta();
     Boda.mandaCancion(t).then(function () { avisa('¡Apuntada! Sonará esa noche.'); }, function () {
       li.remove(); tarjeta(antes); if (!tema.value && !quien.value) { quien.value = a; tema.value = c; }
       avisa('No se ha podido guardar. Revisa tu conexión y vuelve a intentarlo.');

@@ -140,6 +140,13 @@
         <h2 id="cancion-t">¿Qué canción te hace bailar?</h2>
         <p>Dinos qué canción no puede faltar. Con las vuestras haremos la lista de la noche. Puedes añadir todas las que quieras.</p>
       </div>
+      <form class="pedir" id="pedir" novalidate>
+        <div class="fila">
+          <div class="hueco"><label for="tema-artista">Artista</label><input id="tema-artista" name="artista" type="text" autocomplete="off" autocapitalize="words" maxlength="45" enterkeyhint="next"></div>
+          <div class="hueco"><label for="tema">Canción</label><input id="tema" name="cancion" type="text" autocomplete="off" maxlength="72" enterkeyhint="send"></div>
+          <button class="boton" type="submit">Añadir</button>
+        </div>
+      </form>
       <div class="sonando" data-ui>
         <p class="ahora">Sonando ahora</p>
         <img class="portada-disco" id="disco" src="img/disco-3.webp" width="620" height="620" alt="" loading="lazy">
@@ -149,14 +156,7 @@
         <div class="tiempos" aria-hidden="true"><span>18:30</span><span>04:00</span></div>
         <div class="botonera" aria-hidden="true"><svg><use href="#i-antes"/></svg><svg class="grande"><use href="#i-pausa"/></svg><svg><use href="#i-despues"/></svg></div>
       </div>
-      <form class="pedir" id="pedir" novalidate>
-        <div class="fila">
-          <div class="hueco"><label for="tema-artista">Artista</label><input id="tema-artista" name="artista" type="text" autocomplete="off" autocapitalize="words" maxlength="45" enterkeyhint="next"></div>
-          <div class="hueco"><label for="tema">Canción</label><input id="tema" name="cancion" type="text" autocomplete="off" maxlength="72" enterkeyhint="send"></div>
-          <button class="boton" type="submit">Añadir</button>
-        </div>
-        <ul class="lista" id="lista" aria-live="polite" aria-label="Canciones que has añadido"></ul>
-      </form>
+      <ul class="lista" id="lista" aria-live="polite" aria-label="Canciones que has añadido"></ul>
     </div>
   </section>
 
