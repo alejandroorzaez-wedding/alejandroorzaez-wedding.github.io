@@ -203,12 +203,18 @@ html:not(.directo) .abrir,html:not(.directo) .sigue{display:none}
 .tiempos{display:flex;justify-content:space-between;font-size:19px;color:var(--suave)}
 .botonera{display:flex;justify-content:center;align-items:center;gap:26px;margin-top:2px}
 .botonera svg{width:30px;height:30px;fill:currentColor}.botonera .grande{width:42px;height:42px}
-.pedir label{display:block;font:500 var(--t-b)/1 var(--mano);margin-bottom:9px}
-.fila{display:flex;gap:6px;margin-inline:-2px}.fila input{flex:1}
+/* una sola casilla con el guion ya puesto: artista – canción. Los rótulos usan las mismas columnas que la casilla */
+.pedir{--cols:1fr 42px 1.3fr}
+.rotulos{display:grid;grid-template-columns:var(--cols);padding:0 16px;margin-bottom:9px}
+.rotulos label{font:500 var(--t-b)/1 var(--mano)}.rotulos label:first-child{margin-left:-14px}.rotulos label+label{grid-column:3}
+.fila{display:flex;flex-direction:column;gap:10px;margin-inline:-2px}
+.doble{display:grid;grid-template-columns:var(--cols);align-items:stretch;border:14px solid transparent;border-image:var(--c-campo) 34 fill/16px stretch;min-height:54px;padding:0 4px}
+.doble span{display:grid;place-items:center;font:500 24px/1 var(--mano)}
+.doble:focus-within{outline:3px solid var(--verde);outline-offset:2px;border-radius:6px}
 input[type=text],input[type=number],textarea{width:100%;border:14px solid transparent;border-image:var(--c-campo) 34 fill/16px stretch;background:none;font:400 21px/1.25 var(--mano);padding:0 4px;min-height:54px;outline-offset:2px;-webkit-appearance:none;appearance:none}
 textarea{resize:vertical;min-height:104px}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit-inner-spin-button,input::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
-.fila input{min-height:54px}
+.doble input[type=text]{min-width:0;min-height:0;margin:-14px 0;padding:14px 0;border:0;border-image:none;outline:0;text-overflow:ellipsis}
 .lista{display:grid;gap:10px;margin-top:18px}.lista:empty{margin:0}
 .lista li{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center;font:500 var(--t-b)/1.05 var(--mano);overflow-wrap:anywhere}
 .lista img{width:52px;height:52px}
@@ -318,7 +324,7 @@ input:checked+i::after{opacity:1;transform:none}
 @media(max-width:350px){.ruego{gap:13px}}
 
 /* ---------- tableta ---------- */
-@media(min-width:600px){.peques .ruego{column-gap:36px}.peques .ruego .cal{grid-row:1/3}.peques .ruego p{align-self:end}.peques .ruego p+p{grid-column:2;align-self:start}}
+@media(min-width:600px){.fila{flex-direction:row;align-items:flex-end;gap:6px}.dos{flex:1;min-width:0}.peques .ruego{column-gap:36px}.peques .ruego .cal{grid-row:1/3}.peques .ruego p{align-self:end}.peques .ruego p+p{grid-column:2;align-self:start}}
 
 /* ---------- ordenador ---------- */
 @media(min-width:700px){

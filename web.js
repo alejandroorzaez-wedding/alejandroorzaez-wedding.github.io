@@ -339,7 +339,7 @@
   }
 
   /* ===== «Sonando ahora»: la tarjeta cambia al pulsar «Añadir» ===== */
-  var tema = $('tema'), titulo = $('titulo'), artista = $('artista'), disco = $('disco'), listaC = $('lista');
+  var tema = $('tema'), quien = $('tema-artista'), titulo = $('titulo'), artista = $('artista'), disco = $('disco'), listaC = $('lista');
   function parte(t) {
     var m = t.split(/\s+[-–—]\s+|\s*[–—]\s*/); if (m.length > 1) return { artista: m[0].trim(), titulo: m.slice(1).join(' - ').trim() };
     return { artista: '', titulo: t.trim() };
@@ -362,12 +362,19 @@
   }
   $('pedir').addEventListener('submit', function (e) {
     e.preventDefault();
-    var t = tema.value.trim(); if (!t) { tema.focus(); return; }
-    var antes = tarjeta(), li = ponEnLista(t); muestraTema(t); tema.value = '';
+    var a = quien.value.trim(), c = tema.value.trim(), t = a ? a + ' - ' + c : c;      // a la hoja llega «Artista - Canción», o solo la canción
+    if (!c) { (a || d.activeElement === tema ? tema : quien).focus(); if (a) avisa('Falta la canción.'); return; }
+    var antes = tarjeta(), li = ponEnLista(t); muestraTema(t); quien.value = tema.value = ''; if (d.activeElement === tema) quien.focus();
     Boda.mandaCancion(t).then(function () { avisa('¡Apuntada! Sonará esa noche.'); }, function () {
-      li.remove(); tarjeta(antes); if (!tema.value) tema.value = t;
+      li.remove(); tarjeta(antes); if (!tema.value && !quien.value) { quien.value = a; tema.value = c; }
       avisa('No se ha podido guardar. Revisa tu conexión y vuelve a intentarlo.');
     });
+  });
+
+  // si alguien escribe o pega «Artista - Canción» todo seguido en el primer hueco, cada cosa se va a su sitio
+  quien.addEventListener('input', function () {
+    var m = quien.value.match(/^(.*\S)\s+[-–—]\s*(.*)$/); if (!m) return;
+    quien.value = m[1]; if (m[2] || !tema.value) tema.value = m[2]; tema.focus();
   });
 
   /* ===== Número de cuenta: copiar ===== */
