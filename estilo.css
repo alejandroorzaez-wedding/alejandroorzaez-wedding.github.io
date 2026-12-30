@@ -170,7 +170,7 @@ html:not(.directo) .abrir,html:not(.directo) .sigue{display:none}
 
 /* ---------- hojas pintadas ---------- */
 .hoja{margin:0 6px;border:26px solid transparent;border-image:var(--campo) 58 fill/26px stretch;padding:clamp(26px,5vw,64px) calc(var(--m) - 30px)}
-.vienes{padding-bottom:clamp(54px,9vw,96px)}.vienes .hoja{--campo:url(img/campo-rosa.webp)}
+.vienes{padding-top:14px;padding-bottom:clamp(54px,9vw,96px)}.vienes .hoja{--campo:url(img/campo-rosa.webp)}
 .peques{padding-top:clamp(14px,2.4vw,30px)}.peques .hoja{--campo:url(img/campo-mantequilla.webp)}
 .peques h2{font-size:clamp(58px,18.4vw,150px);line-height:.92}.peques .ruego{grid-template-columns:clamp(112px,32vw,176px) 1fr;margin-block:clamp(18px,4vw,40px) 6px}.peques .ruego p+p{grid-column:1/-1}
 .vienes h2{font-size:clamp(84px,25vw,190px);line-height:.86}
@@ -216,10 +216,10 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .copiar{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-items:center;min-height:46px;font:500 21px/1 var(--mano);text-decoration:underline;text-underline-offset:.22em}.copiar svg{width:22px;height:22px;fill:currentColor}
 
 /* ---------- preguntas ---------- */
-.preguntas{padding:clamp(80px,12vw,150px) var(--m) clamp(48px,7vw,84px)}
+.preguntas{padding-top:14px}.preguntas .hoja{--campo:url(img/campo-verde.webp)}
 .preguntas dl{display:grid;gap:32px;margin-top:34px}
 .preguntas dt{font:500 min(var(--t-l),28px)/1.08 var(--mano);text-wrap:balance}
-.preguntas dd{margin-top:7px;max-width:34em;color:var(--suave)}
+.preguntas dd{margin-top:7px;max-width:34em;color:#4A3738}
 
 /* ---------- final, de noche ---------- */
 .final{position:relative;background:var(--noche);color:var(--crema);overflow:hidden;overflow:clip;padding-top:clamp(84px,14vw,130px)}
@@ -314,7 +314,7 @@ input:checked+i::after{opacity:1;transform:none}
   .regalo .hoja{display:grid;grid-template-columns:5fr 6fr;gap:22px clamp(40px,5vw,80px);align-items:center}
   .regalo h2{font-size:calc((100vw - 2*var(--m) - 34px)/13.9);white-space:nowrap;margin-bottom:6px}.detalle{margin-top:0}.cuenta{margin-top:0}
   .regalo h2{grid-column:1/-1}.viaje{grid-column:2;grid-row:2/4;margin:0}.detalle{align-self:end}.cuenta{align-self:start}
-  .preguntas{display:grid;grid-template-columns:4fr 8fr;gap:5vw}.preguntas dl{margin-top:10px}
+  .preguntas .hoja{display:grid;grid-template-columns:4fr 8fr;gap:5vw}.preguntas dl{margin-top:10px}
   .carta-in{padding-block:0 30px}
 }
 @media(min-width:960px){
