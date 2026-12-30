@@ -261,12 +261,10 @@
       F = camina(tr[0], 0, alto).concat(camina(tr[1], 1, alto, { desde: alto * 0.3 }));
       estampa(c, h, F, alto, function (q) { return q.x / w > 0.672; }); rastro(c, F, 'u'); rastros[rastros.length - 1].tramo = 0.62;
     }
-    // --- un paso por minuto andando
-    d.querySelectorAll('.minutos').forEach(function (c, k) {
-      c.textContent = ''; var n = +c.dataset.minutos, w = c.clientWidth, sep = Math.min(w / 20.4, 31), a = Math.min(29, sep * 1.75), F = [];
-      for (var i = 0; i < n; i++) F.push({ x: sep * (i + 0.55), y: 21 + (i % 2 ? 1 : -1) * a * 0.23, r: 90 + (i % 2 ? 4 : -4), c: (k ? 0 : 2) + (i % 2 ? 1 : 0), u: i / n });
-      estampa(c, 42, F, a); rastro(c, F, 'u'); rastros[rastros.length - 1].tramo = 5;
-    });
+    // --- el mapa: del parking a la finca (medidas del dibujo, 660 de ancho)
+    c = $('huellas-mapa'); c.textContent = ''; X = c.clientWidth / 660; alto = 29 * X;
+    F = camina(curva([[462, 444], [430, 460], [414, 440], [398, 398], [376, 356], [340, 346], [312, 349]].map(function (a) { return [a[0] * X, a[1] * X]; })), 0, alto);
+    estampa(c, c.clientHeight, F, alto); rastro(c, F, 'u'); rastros[rastros.length - 1].tramo = 0.9;
     // --- la pista de «¿Vienes?»: ellos llegan bailando y queda sitio para ti
     c = $('pista'); c.textContent = ''; w = c.clientWidth; h = c.clientHeight; alto = Math.min(50, w / 7);
     var fin = Math.max(w * 0.62, w - 190);

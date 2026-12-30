@@ -136,15 +136,16 @@ html:not(.directo) .abrir,html:not(.directo) .sigue{display:none}
 .lugar{border:solid transparent;border-width:26.7vw 4.4vw 6.7vw;border-image:url(img/castillo-m.webp) 240 40 60 fill/26.7vw 4.4vw 6.7vw stretch;margin-top:20px}
 .lugar-in{padding:clamp(26px,8vw,60px) calc(var(--m) - 4.4vw) 44px;display:grid;gap:54px}
 .direccion address{font:500 min(var(--t-l),28px)/1.16 var(--mano);margin:18px 0 24px}
-.aparcar p{max-width:36em}
-.aparcar h3{margin-bottom:10px}
-.aparcar ul{display:grid;gap:30px;margin-top:22px}
-.aparcar b{display:block;font:500 min(var(--t-l),28px)/1.05 var(--mano)}
-.aparcar li>span{display:block;margin-top:3px}
-.minutos{position:relative;height:42px;margin:12px 0 4px}
-.minutos .huella{--h:27px}
-.andando{display:flex;flex-wrap:wrap;gap:0 18px;align-items:center;font-weight:500}
-.andando a{padding:10px 0;font-weight:500}
+.llegar h3{margin-bottom:14px}
+.mapa{position:relative;width:min(100% + 30px,600px);aspect-ratio:660/770;margin:0 0 0 -15px;background:url(img/mapa.webp) center/100% 100% no-repeat}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%;font-family:var(--mano);font-weight:500}
+.modos{display:grid;gap:24px;margin-top:26px}
+.modos li{display:grid;grid-template-columns:42px 1fr;gap:14px;align-items:start}
+.modos b{display:block;font:500 min(var(--t-l),28px)/1.05 var(--mano);padding-top:6px}
+.modos p{margin-top:5px;max-width:34em}
+.modos a{display:inline-block;padding:9px 0 4px}
+.chapa{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--tinta);border-radius:52% 48% 50% 50%/50% 52% 48% 50%;background:#FFE16E;font:500 26px/1 var(--mano)}
+.chapa.emt{background:#6DBAD3}.chapa.metro{background:#FFFDF9}
 
 /* ---------- así será el día: el cielo del 19 de junio ---------- */
 .plan{--u:min(1vw,4.7px);position:relative;height:calc(var(--u)*676);background:url(img/cielo-v.webp) 0 0/100% 100% no-repeat;overflow:hidden;overflow:clip;margin-top:clamp(50px,9vw,90px)}
@@ -314,7 +315,7 @@ input:checked+i::after{opacity:1;transform:none}
   .lugar{border-width:16.4vw 2vw 3vw;border-image:url(img/castillo-d.webp) 328 40 60 fill/16.4vw 2vw 3vw stretch}
   .direccion address{margin-top:44px}
   .lugar-in{grid-template-columns:5fr 6fr;gap:40px 7vw;padding:10px calc(var(--m) - 1vw) 50px}
-  .minutos .huella{--h:30px}
+  .lugar-in{grid-template-rows:auto auto 1fr}.llegar{display:contents}.llegar h3{grid-column:1;margin:14px 0 -22px}.modos{grid-column:1;margin-top:0}.mapa{grid-column:2;grid-row:1/4;width:100%;max-width:640px;margin:20px 0 0}
   .vienes .hoja,.peques .hoja{display:grid;grid-template-columns:1fr 1fr;gap:0 5vw;align-items:center}
   .peques h2{font-size:clamp(96px,10.4vw,156px)}.peques .ruego{margin-block:0;column-gap:36px}.peques .ruego .cal{grid-row:1/3}.peques .ruego p{align-self:end}.peques .ruego p+p{grid-column:2;align-self:start}
   .vienes h2{grid-row:1/3;font-size:clamp(120px,14.2vw,204px)}.ruego{margin-top:0}.pista{grid-column:1/-1;margin-top:34px}

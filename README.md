@@ -27,7 +27,7 @@ Sábado, 19 de junio de 2027 · Casa de Burgos, Madrid.
 | `web.js` | Portada, huellas, canción, calendario y música |
 | `porton.js` | La acuarela de la portada, que se pinta y se abre |
 | `confirmar.js` | La confirmación de asistencia, conectada a la hoja |
-| `img/` | Acuarelas, huellas, soles, fotos y discos |
+| `img/` | Acuarelas, huellas, soles, fotos, discos y el fondo del mapa (`mapa.webp`; sus calles y letras están en `index.html`) |
 | `fuentes/` | Letra manuscrita de la web y su licencia |
 | `cancion.mp3` | Música de fondo |
 | `savethedate.mp4`, `img/poster.jpg` | Vídeo del save the date (solo el espejo, en bucle) |
