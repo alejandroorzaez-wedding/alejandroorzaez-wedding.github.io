@@ -305,7 +305,7 @@
   }
   tic(); setInterval(tic, 1000);
 
-  /* ===== Final: el lema baila y las bombillas parpadean ===== */
+  /* ===== Final: el lema baila, las bombillas parpadean y las estrellas titilan ===== */
   var n = 0;
   d.querySelectorAll('#lema > span').forEach(function (l) {
     var t = l.textContent; l.textContent = '';
@@ -320,8 +320,13 @@
   }
   var luces = $('luces');
   guirnalda([250, 176], [736, 214], 118).concat(guirnalda([736, 214], [1246, 172], 112), [[98.3, 189.5], [149.2, 203], [201.9, 201.1], [1297.7, 195.3], [1349.3, 194.8]]).forEach(function (b, k) {
-    var i = d.createElement('i'), dura = 3.6 + (k * 1.37 % 2.9); i.appendChild(d.createElement('b'));      // cada una con su duración y su momento
-    i.style.cssText = '--x:' + b[0].toFixed(1) + ';--y:' + b[1].toFixed(1) + ';--d:' + dura.toFixed(2) + 's;--t:' + (-(k * 0.618 % 1) * dura).toFixed(2) + 's'; luces.appendChild(i);
+    var i = d.createElement('i'), golpes = [6, 8, 10][k * 2 % 3]; i.appendChild(d.createElement('b'));      // golpes de 0,4 s: el mismo compás con el que baila la frase
+    i.style.cssText = '--x:' + b[0].toFixed(1) + ';--y:' + b[1].toFixed(1) + ';--d:' + (golpes * 0.4).toFixed(1) + 's;--t:-' + (k * 5 % golpes * 0.4).toFixed(1) + 's'; luces.appendChild(i);
+  });
+  // estrellas pintadas en el cielo: sitio, color del cielo que tienen alrededor (las tapa al apagarse) y tamaño
+  [[43.7, -352.6, '27244a', 5], [76.8, -108.6, '292551', 4], [179.2, -243.4, '231e48', 4], [186.9, -141.1, '201c45', 4], [267.9, -237.3, '231e47', 4], [306.1, -74.3, '2d2857', 6], [336.5, 49.5, '3f376b', 4], [357.4, -307.2, '1f1b41', 4], [409.5, -96.1, '1a163f', 4], [434.2, -242.0, '1c183d', 5], [458.6, 105.2, '3f346a', 4], [577.7, 91.7, '2a2153', 2], [728.3, 115.2, '382d62', 4], [800.8, 102.6, '40356b', 3], [950.6, 31.8, '4b4276', 4], [1000.5, -131.8, '2e2957', 4], [1019.9, 39.5, '40376c', 3], [1030.6, -250.1, '1e1a42', 5], [1098.0, -170.6, '1e1a43', 3], [1162.5, -39.1, '3b3466', 5], [1233.3, -154.8, '24204a', 4], [1238.0, -327.9, '26224a', 4], [1280.0, -237.1, '1f1b42', 4], [1291.6, -83.1, '2c2656', 4], [1334.4, 6.6, '2f2659', 4], [1421.9, -78.2, '2e2856', 4], [474, -58, '0000', 0], [612, -92, '0000', 0], [664, 18, '0000', 0]].forEach(function (e, k) {
+    var i = d.createElement('i'), dura = 3.6 + k * 1.7 % 3.2;
+    i.style.cssText = '--x:' + e[0] + ';--y:' + e[1] + ';--c:#' + e[2] + ';--s:' + (e[3] + 9) + ';--g:' + (24 + k * 7 % 16) + ';--d:' + dura.toFixed(2) + 's;--t:' + (-(k * 0.618 % 1) * dura).toFixed(2) + 's'; $('estrellas').appendChild(i);
   });
   new IntersectionObserver(function (es) { $('noche-lamina').classList.toggle('vista', es[0].isIntersecting); }).observe($('noche-lamina'));
 
