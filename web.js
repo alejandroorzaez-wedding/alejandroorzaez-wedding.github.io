@@ -232,7 +232,7 @@
     if (!esc) {
       // la pareja rodea cada sol por el lado libre: el camino sale de dónde están los soles
       X = w / 390; Y = X; pto = function (a) { return [a[0] * X, a[1] * Y]; }; alto = 46 * X;
-      var ys = Array.prototype.map.call($('soles').children, function (li) { return li.offsetTop / X; }), cr = ys[0] + 101, lado = 112;
+      var ys = Array.prototype.map.call($('soles').children, function (li) { return li.offsetTop / X; }), cr = ys[0] + 127, lado = 112;      // cr: donde se cruzan, justo debajo de la primera foto
       ella = [[-26, cr - 268], [16, cr - 190], [62, cr - 104], [126, cr - 32], [195, cr]]; el = ella.map(function (q) { return [390 - q[0], q[1]]; });
       var bx = c.getBoundingClientRect().left / X;      // con la columna centrada, los dos entran desde los bordes de la pantalla
       if (bx > 12) { ella = [[-26 - bx, cr - 254], [-26 - bx * 0.4, cr - 246], [2, cr - 214], [40, cr - 156], [82, cr - 92], [134, cr - 32], [195, cr]]; el = ella.map(function (q) { return [390 - q[0], q[1]]; }); }
