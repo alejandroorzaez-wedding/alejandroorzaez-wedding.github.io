@@ -231,8 +231,8 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .lema{font:500 var(--t-g2)/.98 var(--mano);letter-spacing:-.01em;white-space:nowrap}
 .lema>span{display:block}
 .lema i{display:inline-block;font-style:normal;white-space:pre}
-.bailan .lema i{animation:baila 2.4s ease-in-out calc(var(--i)*70ms) infinite}
-@keyframes baila{0%,100%{transform:translateY(0) rotate(0)}25%{transform:translateY(-.09em) rotate(calc(var(--g)*1deg))}60%{transform:translateY(.04em) rotate(calc(var(--g)*-.6deg))}}
+.lema.bailan i{animation:baila .8s ease-in-out calc(var(--i)*-90ms) infinite alternate}
+@keyframes baila{from{transform:translateY(.02em) rotate(calc(var(--g)*-1deg))}to{transform:translateY(-.09em) rotate(calc(var(--g)*1deg))}}
 .cuentas{display:flex;justify-content:center;gap:clamp(18px,5.4vw,46px);margin-top:28px}
 .cuentas b{display:block;min-width:1.15em;font:500 var(--t-n)/1 var(--mano);font-variant-numeric:tabular-nums}
 .cuentas span{font-size:20px}

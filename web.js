@@ -308,7 +308,7 @@
   var n = 0;
   d.querySelectorAll('#lema > span').forEach(function (l) {
     var t = l.textContent; l.textContent = '';
-    Array.prototype.forEach.call(t, function (ch) { var i = d.createElement('i'); i.textContent = ch; i.style.setProperty('--i', n); i.style.setProperty('--g', ((n % 3) - 1) * 5 + (n % 2 ? 2 : -2)); l.appendChild(i); n++; });
+    Array.prototype.forEach.call(t, function (ch) { var i = d.createElement('i'); i.textContent = ch; i.style.setProperty('--i', n); i.style.setProperty('--g', ((n % 3) - 1) * 3); l.appendChild(i); if (ch !== ' ') n++; });
   });
   new IntersectionObserver(function (es) { $('lema').classList.toggle('bailan', es[0].isIntersecting); }, { threshold: 0.3 }).observe($('lema'));
   // posiciones de las bombillas pintadas en la lámina de noche
