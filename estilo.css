@@ -144,6 +144,7 @@ html:not(.directo) .abrir,html:not(.directo) .sigue{display:none}
 .modos b{display:block;font:500 min(var(--t-l),28px)/1.05 var(--mano);padding-top:6px}
 .modos p{margin-top:5px;max-width:34em}
 .modos a{display:inline-block;padding:9px 0 4px}
+.modos a+a{margin-left:18px}
 .chapa{display:grid;place-items:center;width:42px;height:42px;border:2px solid var(--tinta);border-radius:52% 48% 50% 50%/50% 52% 48% 50%;background:#FFE16E;font:500 26px/1 var(--mano)}
 .chapa.emt{background:#6DBAD3}.chapa.metro{background:#FFFDF9}
 

@@ -261,9 +261,9 @@
       F = camina(tr[0], 0, alto).concat(camina(tr[1], 1, alto, { desde: alto * 0.3 }));
       estampa(c, h, F, alto, function (q) { return q.x / w > 0.672; }); rastro(c, F, 'u'); rastros[rastros.length - 1].tramo = 0.62;
     }
-    // --- el mapa: del parking a la finca (medidas del dibujo, 660 de ancho)
+    // --- el mapa: del ascensor del parking a la finca (medidas del dibujo, 660 de ancho)
     c = $('huellas-mapa'); c.textContent = ''; X = c.clientWidth / 660; alto = 29 * X;
-    F = camina(curva([[462, 444], [430, 460], [414, 440], [398, 398], [376, 356], [340, 346], [312, 349]].map(function (a) { return [a[0] * X, a[1] * X]; })), 0, alto);
+    F = camina(curva([[404, 478], [421, 458], [412, 428], [396, 396], [376, 356], [340, 346], [312, 349]].map(function (a) { return [a[0] * X, a[1] * X]; })), 0, alto);
     estampa(c, c.clientHeight, F, alto); rastro(c, F, 'u'); rastros[rastros.length - 1].tramo = 0.9;
     // --- la pista de «¿Vienes?»: ellos llegan bailando y queda sitio para ti
     c = $('pista'); c.textContent = ''; w = c.clientWidth; h = c.clientHeight; alto = Math.min(50, w / 7);
