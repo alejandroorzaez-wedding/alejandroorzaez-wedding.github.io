@@ -319,9 +319,11 @@
     for (k = 1; k < m; k++) { var c = enPunto(L, s, T * k / m); o.push([c.x, c.y + 13]); } return o;
   }
   var luces = $('luces');
-  guirnalda([250, 176], [736, 214], 118).concat(guirnalda([736, 214], [1246, 172], 112)).forEach(function (b, k) {
-    var i = d.createElement('i'); i.style.cssText = '--x:' + b[0].toFixed(1) + ';--y:' + b[1].toFixed(1) + ';--t:' + (-(k * 0.83 % 3.4)).toFixed(2) + 's'; luces.appendChild(i);
+  guirnalda([250, 176], [736, 214], 118).concat(guirnalda([736, 214], [1246, 172], 112), [[98.3, 189.5], [149.2, 203], [201.9, 201.1], [1297.7, 195.3], [1349.3, 194.8]]).forEach(function (b, k) {
+    var i = d.createElement('i'), dura = 3.6 + (k * 1.37 % 2.9); i.appendChild(d.createElement('b'));      // cada una con su duración y su momento
+    i.style.cssText = '--x:' + b[0].toFixed(1) + ';--y:' + b[1].toFixed(1) + ';--d:' + dura.toFixed(2) + 's;--t:' + (-(k * 0.618 % 1) * dura).toFixed(2) + 's'; luces.appendChild(i);
   });
+  new IntersectionObserver(function (es) { $('noche-lamina').classList.toggle('vista', es[0].isIntersecting); }).observe($('noche-lamina'));
 
   /* ===== Avisos ===== */
   var recado = $('recado'), carta = $('carta'), reloj = 0;

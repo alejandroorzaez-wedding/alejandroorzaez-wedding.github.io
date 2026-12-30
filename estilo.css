@@ -242,9 +242,22 @@ input[type=number]{-moz-appearance:textfield;appearance:textfield}input::-webkit
 .cuentas span{font-size:20px}
 .noche-lamina{position:relative;z-index:1;--e:min(.7px,.159vw);width:calc(var(--e)*1040);height:calc(var(--e)*1550);left:50%;margin:calc(var(--e)*-250) 0 0 calc(var(--e)*-520);--ox:213;--oy:-420}
 .noche-lamina picture img{width:100%;height:100%}
-.luces i{position:absolute;left:calc((var(--x) - var(--ox))*var(--e));top:calc((var(--y) - var(--oy))*var(--e));width:calc(var(--e)*52);height:calc(var(--e)*52);margin:calc(var(--e)*-26) 0 0 calc(var(--e)*-26);border-radius:50%;background:url(img/luz.webp) center/contain;opacity:0;animation:brilla 3.4s ease-in-out var(--t) infinite}
-@keyframes brilla{0%,100%{opacity:0}50%{opacity:.9}}
-.quieto .luces{display:none}
+/* las bombillas se apagan y se encienden, cada una a su ritmo, y la luna respira. Solo se mueven con la noche a la vista (.vista) */
+.luces i,.luces b,.luces i::before,.luces i::after,.resplandor,.resplandor::before,.resplandor::after{position:absolute;border-radius:50%}
+.luces i{left:calc((var(--x) - var(--ox))*var(--e));top:calc((var(--y) - var(--oy))*var(--e));width:0;height:0}
+.luces i::before{content:"";width:calc(var(--e)*14);height:calc(var(--e)*15);left:calc(var(--e)*-7);top:calc(var(--e)*-7.2);background:#8C6C58;box-shadow:inset 0 0 0 calc(var(--e)*1.2) #5B4148;opacity:0;animation:apagada var(--d) linear var(--t) infinite}
+.luces b{width:calc(var(--e)*104);height:calc(var(--e)*104);left:calc(var(--e)*-52);top:calc(var(--e)*-52);background:url(img/luz.webp) center/contain;opacity:0;animation:encendida var(--d) linear var(--t) infinite}
+.luces i::after{content:"";width:calc(var(--e)*62);height:calc(var(--e)*62);left:calc(var(--e)*-31);top:calc(var(--e)*-31);border-radius:0;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFF9E6' d='M12 0C12.4 8.6 15.4 11.6 24 12C15.4 12.4 12.4 15.4 12 24C11.6 15.4 8.6 12.4 0 12C8.6 11.6 11.6 8.6 12 0Z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:0;animation:destello var(--d) ease-out var(--t) infinite}
+.resplandor{left:calc((912.2 - var(--ox))*var(--e));top:calc((-61.7 - var(--oy))*var(--e));width:0;height:0}
+.resplandor::before{content:"";width:calc(var(--e)*99);height:calc(var(--e)*99);left:calc(var(--e)*-49.5);top:calc(var(--e)*-49.5);background:#4A4378;opacity:0;animation:atenua 3.4s ease-in-out infinite alternate}
+.resplandor::after{content:"";width:calc(var(--e)*400);height:calc(var(--e)*400);left:calc(var(--e)*-200);top:calc(var(--e)*-200);background:url(img/luna-halo.webp) center/contain;opacity:0;animation:respira 3.4s ease-in-out infinite alternate}
+.noche-lamina:not(.vista) :is(.luces i,.luces b,.resplandor)::before,.noche-lamina:not(.vista) :is(.luces i,.resplandor)::after,.noche-lamina:not(.vista) .luces b{animation-play-state:paused}
+@keyframes apagada{0%{opacity:.9}5%,72%{opacity:0}80%,100%{opacity:.9}}
+@keyframes encendida{0%{opacity:0;transform:scale(.6)}6%{opacity:1;transform:scale(1.16)}15%{opacity:.72;transform:scale(1)}27%{opacity:.95}41%{opacity:.66}55%{opacity:.92}69%{opacity:.74;transform:scale(1)}79%,100%{opacity:0;transform:scale(.7)}}
+@keyframes destello{0%{opacity:0;transform:scale(.15) rotate(-20deg)}6%{opacity:1;transform:scale(1) rotate(0)}17%,100%{opacity:0;transform:scale(.35) rotate(22deg)}}
+@keyframes atenua{from{opacity:.26}to{opacity:0}}
+@keyframes respira{from{opacity:.1;transform:scale(.94)}to{opacity:1;transform:scale(1.05)}}
+.quieto :is(.luces,.resplandor){display:none}
 .gatas{position:absolute;width:calc(var(--e)*172);left:calc((590 - var(--ox))*var(--e));top:calc((872 - var(--oy))*var(--e));filter:brightness(.94)}
 .pie{position:relative;z-index:2;text-align:center;padding:0 var(--m) 40px;margin-top:-26px;display:grid;justify-items:center;gap:14px}
 .muestra{font-size:19px;max-width:30em}
