@@ -283,10 +283,13 @@
 
   /* ===== Mandos: claros de noche, oscuros de día ===== */
   var mandos = $('mandos'), tonos = Array.prototype.slice.call(d.querySelectorAll('[data-tono]')), plan = $('plan'), acciones = d.querySelector('.vienes .acciones');
-  function tono() {
-    var y = 40, n = false;
+  function esNoche(y) {                               // ¿es oscuro el fondo a esta altura de la pantalla?
+    var n = false;
     for (var i = 0; i < tonos.length; i++) { var b = tonos[i].getBoundingClientRect(); if (b.top <= y && b.bottom > y) n = tonos[i].dataset.tono === 'noche' || tonos[i] === plan && (innerWidth >= 960 || (y - b.top) / b.height > 0.655); }
-    mandos.classList.toggle('noche', n);
+    return n;
+  }
+  function tono() {
+    mandos.classList.toggle('noche', esNoche(40));
     var q = acciones.getBoundingClientRect(); mandos.classList.toggle('sobra', q.top < innerHeight - 30 && q.bottom > 80);   // con los botones de «¿Vienes?» a la vista, el de arriba sobra
   }
   alPasar.push(tono); resto.push(tono); tono();
@@ -396,6 +399,33 @@
   d.addEventListener('click', primerToque, true); d.addEventListener('keydown', primerToque, true);
   d.addEventListener('visibilitychange', function () { if (d.hidden) { volver = !can.paused; if (volver) can.pause(); } else if (volver) { volver = false; toca(); } });
   pintaM();
+
+  /* ===== «Sigue bajando»: si alguien lleva unos segundos en el mismo sitio, un aviso le recuerda que hay más =====
+     No sale en la portada ni en el vídeo (tienen el suyo), ni en «¿Vienes?» (ahí toca confirmar), ni al final, ni mientras se escribe. */
+  var QUIETO_MS = 7000, baja = $('baja-mas'), quieta = 0, avisado = -1e6, fin = $('final');
+  function guarda() { baja.classList.remove('ya'); }
+  function libre() {                                  // un hueco abajo donde no tape ningún botón ni enlace
+    var h = baja.offsetHeight, w = baja.offsetWidth, x0 = (innerWidth - w) / 2, C = [].filter.call(d.querySelectorAll('main a,main button,main input'), function (e) { return e.offsetWidth; }).map(function (e) { return e.getBoundingClientRect(); });
+    for (var s = 0; s <= 150; s += 30) {
+      var b = innerHeight - 16 - s, a = b - h;
+      if (!C.some(function (r) { return r.bottom > a - 6 && r.top < b + 6 && r.right > x0 - 6 && r.left < x0 + w + 6; })) return s;
+    }
+    return -1;
+  }
+  function asoma() {
+    var A = d.activeElement, q = acciones.getBoundingClientRect(), s;
+    if (d.hidden || d.querySelector('dialog[open]') || A && /^(INPUT|TEXTAREA)$/.test(A.tagName)) return;
+    if (raiz.classList.contains('directo') && entrada.getBoundingClientRect().bottom > innerHeight * 0.4) return;
+    if (fin.getBoundingClientRect().top < innerHeight * 0.75 || q.top < innerHeight && q.bottom > 0) return;
+    if (Math.abs(scrollY - avisado) < innerHeight * 0.5 || (s = libre()) < 0) return;   // una vez por sitio
+    avisado = scrollY; baja.style.setProperty('--sube', s + 'px'); baja.classList.toggle('noche', esNoche(innerHeight - 40 - s)); baja.classList.add('ya');
+  }
+  function espera() { clearTimeout(quieta); quieta = setTimeout(asoma, QUIETO_MS); }
+  addEventListener('scroll', function () { guarda(); espera(); }, { passive: true });
+  ['pointerdown', 'keydown', 'input'].forEach(function (n) { d.addEventListener(n, function (e) { if (e.target !== baja && !baja.contains(e.target)) guarda(); espera(); }, { passive: true, capture: true }); });
+  d.addEventListener('visibilitychange', espera);
+  baja.addEventListener('click', function () { guarda(); vePara(Math.min(scrollY + innerHeight * 0.8, raiz.scrollHeight - innerHeight), 1000); });
+  espera();
 
   window.Boda = { avisa: avisa, calla: calla, toca: toca, muestra: muestra, quieto: quieto, ponEnLista: ponEnLista, encuadra: function () { encuadra(); } };
   pasa();

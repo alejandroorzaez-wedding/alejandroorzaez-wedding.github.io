@@ -283,6 +283,13 @@ input:checked+i::after{opacity:1;transform:none}
 .nota h2{font-size:min(var(--t-g2),66px)}.nota p{margin:14px 0}.nota .acciones{margin:18px 0 8px}
 .recado{position:fixed;z-index:60;left:50%;bottom:22px;transform:translateX(-50%);width:max-content;max-width:calc(100vw - 32px);border:16px solid transparent;border-image:var(--b-tinta) 34 fill/16px stretch;color:var(--crema);background:var(--tinta) padding-box;font:500 var(--t-b)/1.15 var(--mano);text-align:center;animation:asoma .4s var(--sale)}
 @keyframes asoma{from{opacity:0;transform:translate(-50%,20px)}}
+/* «Sigue bajando»: sale si alguien lleva un rato quieto */
+.baja-mas{position:fixed;z-index:19;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px) + var(--sube,0px));white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,22px);transition:opacity .45s,transform .6s var(--sale),visibility .45s}
+.baja-mas.ya{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.boton.baja-mas:hover,.boton.baja-mas:active{transform:translate(-50%,2px)}
+.baja-mas.noche{border-image-source:var(--b-crema);background-color:var(--crema);color:var(--tinta)}
+.js:not(.quieto) .baja-mas.ya svg{animation:baja 1.7s var(--va) infinite}
+.sin-scroll .baja-mas{display:none}
 .sin-scroll{overflow:hidden}
 
 @media(max-width:350px){.ruego{gap:13px}}
