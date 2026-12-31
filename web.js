@@ -74,8 +74,8 @@
   function talla() { var q = Math.min(devicePixelRatio || 1, 2); P.talla(W, H, Math.min(q, Math.sqrt(3.6e6 / (W * H))) * calidad); }
   // coloca cámara, puertas, vídeo y letras según lo avanzado (0 = portada, 1 = dentro)
   function coloca() {
-    var p = avance;
-    var e = suave((p - 0.13) / 0.66);
+    var p = avance * 0.7;                              // ritmo de las puertas y las letras
+    var e = entra((avance - 0.08) / 0.92);             // la cámara no frena al llegar: enlaza con el scroll y la página sigue bajando sin parones
     var s = C0.s * Math.pow(C1.s / C0.s, e);
     var w = Math.abs(C1.s - C0.s) < 1e-4 ? e : (1 / C0.s - 1 / s) / (1 / C0.s - 1 / C1.s);
     var x = C0.x + (C1.x - C0.x) * w, y = C0.y + (C1.y - C0.y) * w;
@@ -94,15 +94,18 @@
     cartel.style.transform = t; cartel.style.opacity = a;
     cuando.style.opacity = 1 - entre((p - 0.02) / 0.12, 0, 1); cuando.style.transform = 'translateY(' + (p * H * 0.5).toFixed(1) + 'px)';
     cuando.style.visibility = p > 0.15 ? 'hidden' : ''; mono.style.opacity = a;
-    escena.classList.toggle('dentro', p > 0.7);         // ya se ve el vídeo: aviso de que la página sigue
+    escena.classList.toggle('dentro', p > 0.12);        // en cuanto se va «Desliza para entrar» sale «Sigue deslizando», y se queda hasta salir del vídeo
   }
+  // arranca suave y acaba a velocidad constante
+  function entra(k) { k = entre(k, 0, 1); var a = 0.4; return (k < a ? k * k / (2 * a) : k - a / 2) / (1 - a / 2); }
   function mide() { var L = entrada.offsetHeight - H; return L > 0 ? entre(-entrada.getBoundingClientRect().top / L, 0, 1) : 0; }
-  function sigue() {                                  // la cámara persigue al dedo con suavidad
+  var antesT = 0;
+  function sigue(t) {                                 // la cámara persigue al dedo con suavidad, igual a 60 que a 120 Hz
     corre = 0;
-    var dif = meta - avance;
-    avance = Math.abs(dif) < 0.0006 ? meta : avance + dif * 0.24;
+    var dif = meta - avance, dt = antesT ? Math.min(50, t - antesT) : 16.7; antesT = t;
+    avance = Math.abs(dif) < 0.0006 ? meta : avance + dif * (1 - Math.exp(-dt / 48));
     coloca();
-    if (avance !== meta) corre = requestAnimationFrame(sigue);
+    if (avance !== meta) corre = requestAnimationFrame(sigue); else antesT = 0;
     if (avance > 0.01 && avance < 1 || meta === 1) ponVideo();
   }
   function ponVideo() { if (playa.paused && !d.hidden) { var q = playa.play(); if (q && q.catch) q.catch(function () {}); } }
@@ -165,8 +168,11 @@
       if (k < 1) requestAnimationFrame(paso);
     })(t0);
   }
-  $('abrir').addEventListener('click', function () { vePara((entrada.offsetHeight - H) * 0.93, 3000); });
-  $('sigue').addEventListener('click', function () { vePara($('historia').getBoundingClientRect().top + scrollY, 1300); });
+  $('abrir').addEventListener('click', function () { vePara(entrada.offsetHeight - H, 2800); });
+  $('sigue').addEventListener('click', function () {
+    if (meta < 0.9) { vePara(entrada.offsetHeight - H, 900 + 1900 * (1 - meta)); return; }      // aún no ha entrado: primero, al vídeo
+    vePara($('historia').getBoundingClientRect().top + scrollY, 1300);
+  });
   $('subir').addEventListener('click', function () { vePara(0, 900); });
 
   /* ===== Huellas: dos pares de pasos que se cruzan y ya no se separan ===== */

@@ -64,7 +64,8 @@ h3{font:500 var(--t-m)/1 var(--mano)}
 
 /* ---------- portada ---------- */
 .escena{position:relative;height:100vh;height:100lvh;min-height:320px;overflow:hidden;background:var(--papel)}
-.directo .entrada{height:300vh;height:calc(100lvh + 200svh)}
+/* lo que dura la entrada: 140svh de scroll. La cámara termina justo al acabar (web.js, coloca), sin tramo muerto */
+.directo .entrada{height:240vh;height:calc(100lvh + 140svh)}
 /* lo que se ve al llegar (con la barra del navegador puesta); la escena mide la pantalla entera, sin barra */
 .medida{position:absolute;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden}
 .directo .escena{position:sticky;top:0}
