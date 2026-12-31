@@ -65,9 +65,8 @@ h3{font:500 var(--t-m)/1 var(--mano)}
 /* ---------- portada ---------- */
 .escena{position:relative;height:100vh;height:100lvh;min-height:320px;overflow:hidden;background:var(--papel)}
 /* lo que dura la entrada: 140svh de scroll. La cámara termina justo al acabar (web.js, coloca), sin tramo muerto */
-.directo .entrada{height:240vh;height:calc(100lvh + 140svh)}
-/* corta la inercia en Android mientras web.js frena en el vídeo (medio segundo como mucho) */
-.quieta{overflow-y:hidden}
+/* --mas: lo pone web.js para frenar en el vídeo a quien baja muy fuerte */
+.directo .entrada{height:calc(240vh + var(--mas,0px));height:calc(100lvh + 140svh + var(--mas,0px));overflow-anchor:none}
 /* lo que se ve al llegar (con la barra del navegador puesta); la escena mide la pantalla entera, sin barra */
 .medida{position:absolute;top:0;left:0;width:0;height:100vh;height:100svh;visibility:hidden}
 .directo .escena{position:sticky;top:0}
@@ -102,8 +101,6 @@ html:not(.directo) .abrir,html:not(.directo) .sigue{display:none}
 .sigue{position:absolute;left:50%;bottom:18px;bottom:calc(100lvh - 100svh + 18px);white-space:nowrap;opacity:0;visibility:hidden;transform:translate(-50%,18px);transition:opacity .45s,transform .6s var(--sale),visibility .45s}
 .dentro .sigue{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .boton.sigue:hover,.boton.sigue:active{transform:translate(-50%,2px)}
-.js:not(.quieto) .llega .sigue{animation:saluda .8s var(--sale) .1s}
-@keyframes saluda{0%,100%{scale:1}35%{scale:1.13}65%{scale:.98}}
 .js:not(.quieto) .sigue svg{animation:baja 1.7s var(--va) infinite}
 @media(max-height:600px) and (max-aspect-ratio:1/1){.hola{font-size:20px;margin-bottom:3px}.casamos{font-size:27px}.nombres{margin-top:7px}}
 @media(min-aspect-ratio:1/1){.hola{font-size:min(var(--t-l),3.9svh)}.casamos{font-size:min(var(--t-m),5.2svh)}.dia{font-size:min(var(--t-d),4.2svh)}.sitio{font-size:min(var(--t-s),3.3svh)}}
