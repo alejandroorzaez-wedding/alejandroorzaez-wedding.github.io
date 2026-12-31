@@ -157,15 +157,17 @@
   new IntersectionObserver(function (es) { if (!es[0].isIntersecting) playa.pause(); else if (avance > 0.02 || playa.classList.contains('suelta') && !quieto) ponVideo(); }).observe(playa.classList.contains('suelta') ? playa : entrada);
 
   /* Desplazamientos guiados: se paran si la persona toca */
+  var guiado = false, sinFreno = function () {};
   function vePara(y1, ms) {
     var y0 = scrollY, t0 = performance.now(), alto = false;
     if (quieto) { scrollTo({ top: y1, behavior: 'instant' }); return; }
+    guiado = true; sinFreno();
     ['wheel', 'touchstart', 'keydown'].forEach(function (n) { addEventListener(n, function () { alto = true; }, { passive: true, once: true }); });
     (function paso(t) {
-      if (alto) return;
+      if (alto) { guiado = false; return; }
       var k = entre((t - t0) / ms, 0, 1);
       scrollTo({ top: Math.round(y0 + (y1 - y0) * suave(k)), behavior: 'instant' });
-      if (k < 1) requestAnimationFrame(paso);
+      if (k < 1) requestAnimationFrame(paso); else setTimeout(function () { guiado = false; }, 120);
     })(t0);
   }
   $('abrir').addEventListener('click', function () { vePara(entrada.offsetHeight - H, 2800); });
@@ -174,6 +176,71 @@
     vePara($('historia').getBoundingClientRect().top + scrollY, 1300);
   });
   $('subir').addEventListener('click', function () { vePara(0, 900); });
+
+  /* ===== Freno en el vídeo: quien baja muy fuerte se para con el vídeo a pantalla completa =====
+     Solo actúa una vez, llegando desde arriba; en cuanto se ha parado, el siguiente gesto va libre (y hacia arriba no frena nunca).
+     Con el dedo se deja correr la inercia y se frena en el último tramo (en iPhone un scrollTo corta la inercia; en Android hace falta además .quieta). Con rueda o panel táctil se retiene la rueda. */
+  (function () {
+    if (!raiz.classList.contains('directo') || quieto) return;
+    var iOS = !!(window.CSS && CSS.supports && CSS.supports('-webkit-touch-callout', 'none')), dedo = matchMedia('(pointer: coarse)').matches;
+    var armado = false, tocando = false, anima = 0, sujeta = 0, espera = 0, yA = scrollY, tA = 0, v = 0;
+    var preso = 0, minimo = 0, tR = 0, dR = 0, tM = 0, dM = 0, destino = 0;
+    function tope() { return entrada.offsetHeight - H; }
+    function arma(si) {
+      if (si === armado) return; armado = si;
+      if (si) { escena.classList.remove('llega'); addEventListener('wheel', rueda, { passive: false }); } else if (!preso) removeEventListener('wheel', rueda);
+    }
+    function para() { if (anima) { cancelAnimationFrame(anima); anima = 0; } raiz.classList.remove('quieta'); }
+    function llego() { arma(false); escena.classList.add('llega'); }
+    // del punto actual al tope, empezando a la velocidad que llevaba y frenando hasta cero
+    function frena(vel) {
+      var a = scrollY, L = tope(), D = L - a, T = D > 0 ? entre(2 * D / Math.max(vel, 0.1), 200, 560) : 300, t0 = 0;
+      clearTimeout(espera); arma(false); para(); if (dedo && !iOS) raiz.classList.add('quieta');
+      anima = requestAnimationFrame(function paso(t) {
+        if (!t0) t0 = t - 16; var k = entre((t - t0) / T, 0, 1);
+        scrollTo({ top: Math.round(a + D * (D > 0 ? 1 - (1 - k) * (1 - k) : suave(k))), behavior: 'instant' });
+        if (k < 1) anima = requestAnimationFrame(paso); else { para(); sujeta = performance.now() + 350; llego(); }
+      });
+    }
+    function mira() {
+      var y = scrollY, t = performance.now(), L = tope(), dt = t - tA;
+      if (dt > 0) { var n = (y - yA) / dt; v = dt > 90 ? n : v * 0.4 + n * 0.6; } yA = y; tA = t;
+      if (guiado || anima || !P) return;
+      if (!tocando && t < sujeta && Math.abs(y - L) > 1) { scrollTo({ top: L, behavior: 'instant' }); return; }
+      if (!armado) { if (y < L - H * 0.4) arma(true); return; }
+      clearTimeout(espera);
+      if (Math.abs(y - L) <= 1) { if (!tocando) espera = setTimeout(llego, 140); return; }
+      if (tocando) return;                            // con el dedo puesto manda el dedo
+      if (dedo && v > 0.25 && y > L - Math.max(60, v * 170) && y < L + H * 0.35) { frena(v); return; }
+      if (y > L) { arma(false); return; }
+      if (dedo) reposa();
+    }
+    // si se queda a un paso del vídeo, termina de entrar
+    function reposa() { clearTimeout(espera); espera = setTimeout(function () { var q = tope() - scrollY; if (armado && !tocando && !guiado && v > 0 && q > 1 && q < H * 0.4) frena(q / 230); }, 150); }
+    function rueda(e) {
+      if (e.ctrlKey || !e.deltaY) return;
+      var L = tope(), y = scrollY, t = e.timeStamp, dy = e.deltaY * (e.deltaMode === 1 ? 32 : e.deltaMode === 2 ? H : 1), hueco = t - tR;
+      if (preso) {                                    // la inercia que queda se ignora; un gesto nuevo (una pausa, más fuerza, o una rueda que sigue girando igual) ya pasa
+        var gira = false; if (t - tM > 220) { gira = dy > 40 && dy >= dM * 0.97; tM = t; dM = dy; }
+        if (dy < 0 || t - preso > 6000 || t - preso > minimo && (hueco > 140 || dy > dR * 1.35 + 6) || gira && t - preso > 800) { preso = sujeta = 0; para(); if (!armado) { removeEventListener('wheel', rueda); return; } }
+        else { e.preventDefault(); tR = t; dR = dy; sujeta = performance.now() + 130; return; }
+      }
+      destino = (hueco > 250 ? y : Math.max(destino, y)) + dy; tR = t; dR = dy;
+      if (armado && dy > 0 && y < L && destino >= L && !guiado) { e.preventDefault(); preso = tM = t; dM = dy; minimo = hueco > 250 ? 200 : 450; frena(Math.max(1.2, v)); }
+    }
+    addEventListener('scroll', mira, { passive: true });
+    addEventListener('touchstart', function () { tocando = true; para(); sujeta = 0; preso = 0; clearTimeout(espera); if (armado && scrollY >= tope() - 4) arma(false); }, { passive: true });
+    ['touchend', 'touchcancel'].forEach(function (n) {
+      addEventListener(n, function (e) {
+        if (e.touches.length) return; tocando = false;
+        if (!armado) return;
+        var y = scrollY, L = tope(); if (performance.now() - tA > 90) v = 0;
+        if (v > 0.25 && y > L - Math.max(60, v * 170) && y < L + H * 0.2) frena(v); else if (y > L + 1) arma(false); else reposa();
+      }, { passive: true });
+    });
+    sinFreno = function () { para(); sujeta = preso = 0; clearTimeout(espera); arma(false); };
+    alPasar.push(function () { if (!armado && !guiado && !anima && P && scrollY < tope() - H * 0.4) arma(true); });
+  })();
 
   /* ===== Huellas: dos pares de pasos que se cruzan y ya no se separan ===== */
   function curva(Q) {                                 // línea suave que pasa por los puntos
